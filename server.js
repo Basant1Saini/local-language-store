@@ -229,7 +229,7 @@ const server = http.createServer(async (req, res) => {
 async function handlePublicRoute(req, res, pathname) {
   // Handle static files from /public
   if (pathname !== '/') {
-    let filePath = '.' + pathname;
+    let filePath = path.resolve('./public' + pathname);
     if (pathname.endsWith('/')) {
       filePath += 'index.html';
     }
@@ -572,7 +572,7 @@ async function guideReader(req, res, slug) {
         </header>
 
         <article>
-          <div class="content">${guide.content.replace(/\n/g, '<br>').replace(/</g, '<').replace(/>/g, '>')}</div>
+          <div class="content">${guide.content.replace(/\n/g, '<br>')}</div>
         </article>
 
         <div class="actions">
@@ -1335,8 +1335,8 @@ async function settingsUpdate(req, res) {
 }
 
 // Start the server
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 
-server.listen(PORT, () => {
+server.listen(PORT, '127.0.0.1', () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
