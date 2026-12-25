@@ -565,7 +565,7 @@ async function guideReader(req, res, slug) {
         </header>
 
         <article>
-          <div class="content">${guide.content.replace(/\n/g, '<br>').replace(/<(/g, '<').replace(/>/g, '>')}</div>
+          <div class="content">${guide.content.replace(/\n/g, '<br>').replace(/</g, '<').replace(/>/g, '>')}</div>
         </article>
 
         <div class="actions">
