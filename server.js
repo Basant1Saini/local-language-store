@@ -97,7 +97,7 @@ const countUsers = db.prepare(`SELECT COUNT(*) as cnt FROM users`).get();
 if (countUsers.cnt === 0) {
   // Insert default admin (password: admin123)
   const passwordHash = crypto.scryptSync('admin123', 'salt', 64).toString('base64');
-  db.prepare(`INSERT INTO users (email, password_hash, role) VALUES (?, ?)`).run(
+  db.prepare(`INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)`).run(
     'admin@mybusiness.in',
     passwordHash
   );
@@ -110,7 +110,7 @@ db.prepare(`INSERT OR IGNORE INTO categories (name, language, slug, description,
 // Seed store settings
 db.prepare(`
   INSERT OR IGNORE INTO store_settings (upi_id, upi_name, support_whatsapp, support_email, currency)
-  VALUES ('mybusiness@upi', 'My Business UPI', '+91 98765 43210', 'support@mybusiness.in')
+  VALUES ('mybusiness@upi', 'My Business UPI', '+91 98765 43210', 'support@mybusiness.in', 'INR')
 `).run();
 
 // Seed products (example paid templates)
