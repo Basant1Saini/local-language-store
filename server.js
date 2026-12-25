@@ -157,7 +157,10 @@ const parseJson = (req) => {
 const requireAdminAuth = (req, res, next) => {
   const cookie = req.headers.cookie?.split('; ').find(c => c.startsWith('admin_auth='))?.split('=')[1];
   if (!cookie) {
-    return res.redirect('/admin/login');
+    res.statusCode = 302;
+    res.setHeader('Location', '/admin/login');
+    res.end();
+    return;
   }
 
   try {
@@ -171,11 +174,15 @@ const requireAdminAuth = (req, res, next) => {
       next();
     } else {
       res.clearCookie('admin_auth');
-      res.redirect('/admin/login');
+      res.statusCode = 302;
+      res.setHeader('Location', '/admin/login');
+      res.end();
     }
   } catch (e) {
     res.clearCookie('admin_auth');
-    res.redirect('/admin/login');
+    res.statusCode = 302;
+    res.setHeader('Location', '/admin/login');
+    res.end();
   }
 };
 
